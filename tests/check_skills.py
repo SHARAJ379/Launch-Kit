@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the skills and the repository. Standard library only, no network.
+"""Checks the Launch Kit skills and repository. Standard library only, no network.
 
 Usage: python tests/check_skills.py
 Exit code 0 when everything passes, 1 otherwise.
@@ -169,6 +169,8 @@ def check_manifests():
             errors.append(".claude-plugin/%s: %s" % (filename, error))
     if not errors:
         plugin = loaded["plugin.json"].get("name")
+        if plugin != "launch-kit":
+            errors.append("plugin.json name must be launch-kit")
         entries = loaded["marketplace.json"].get("plugins", [])
         if not plugin or plugin not in [entry.get("name") for entry in entries]:
             errors.append("marketplace.json must list the plugin from plugin.json")

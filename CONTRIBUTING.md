@@ -1,4 +1,4 @@
-# Contributing
+# Contributing to Launch Kit
 
 Fixes are welcome, most of all for out-of-date dashboard links, provider steps and platform limits.
 

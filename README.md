@@ -1,4 +1,4 @@
-# ship-it
+# Launch Kit
 
 11 free Claude Code skills that get your AI-built app launched safely.
 
@@ -8,21 +8,21 @@ You built an app with AI tools and it works on your laptop. These skills help wi
 
 | Skill | What it does | Example command |
 |---|---|---|
-| `launch-check` | Finds launch problems and fixes them one at a time, with a re-check after each | `/ship-it:launch-check` |
-| `rotate-keys` | Steps to replace a leaked key, with official dashboard links | `/ship-it:rotate-keys Stripe` |
-| `privacy-policy` | Drafts a privacy policy from the services your code uses | `/ship-it:privacy-policy` |
-| `terms-and-refunds` | Drafts terms of service and a refund policy | `/ship-it:terms-and-refunds` |
-| `error-tracking` | Adds Sentry or PostHog and a friendly error screen | `/ship-it:error-tracking` |
-| `launch-day` | Checklist: env vars, live payments, email DNS, backups, uptime, rollback | `/ship-it:launch-day yourdomain.com` |
-| `landing-copy` | Hero line, features, FAQ and call to action | `/ship-it:landing-copy` |
-| `store-listing` | App Store and Play Store text for Expo and React Native apps | `/ship-it:store-listing` |
-| `launch-post` | Posts for Product Hunt, Reddit, X and LinkedIn | `/ship-it:launch-post https://yourapp.com` |
-| `feedback-loop` | Adds a feedback link or form and one place for reports | `/ship-it:feedback-loop` |
-| `first-week` | Turns reports and errors into a fix list in order of priority | `/ship-it:first-week` |
+| `launch-check` | Finds launch problems and fixes them one at a time, with a re-check after each | `/launch-kit:launch-check` |
+| `rotate-keys` | Steps to replace a leaked key, with official dashboard links | `/launch-kit:rotate-keys Stripe` |
+| `privacy-policy` | Drafts a privacy policy from the services your code uses | `/launch-kit:privacy-policy` |
+| `terms-and-refunds` | Drafts terms of service and a refund policy | `/launch-kit:terms-and-refunds` |
+| `error-tracking` | Adds Sentry or PostHog and a friendly error screen | `/launch-kit:error-tracking` |
+| `launch-day` | Checklist: env vars, live payments, email DNS, backups, uptime, rollback | `/launch-kit:launch-day yourdomain.com` |
+| `landing-copy` | Hero line, features, FAQ and call to action | `/launch-kit:landing-copy` |
+| `store-listing` | App Store and Play Store text for Expo and React Native apps | `/launch-kit:store-listing` |
+| `launch-post` | Posts for Product Hunt, Reddit, X and LinkedIn | `/launch-kit:launch-post https://yourapp.com` |
+| `feedback-loop` | Adds a feedback link or form and one place for reports | `/launch-kit:feedback-loop` |
+| `first-week` | Turns reports and errors into a fix list in order of priority | `/launch-kit:first-week` |
 
 You can also just ask in your own words, for example "is my app ready to launch?".
 
-The commands above are for the plugin install. If you copy the skills instead, drop the `ship-it:` part: `/launch-check`.
+The commands above are for the plugin install. If you copy the skills instead, drop the `launch-kit:` part: `/launch-check`.
 
 ## Install
 
@@ -33,15 +33,15 @@ Pick one.
 In Claude Code:
 
 ```
-/plugin marketplace add SHARAJ379/ship-it
-/plugin install ship-it@ship-it
+/plugin marketplace add SHARAJ379/Launch-Kit
+/plugin install launch-kit@launch-kit
 ```
 
 Or from a terminal:
 
 ```
-claude plugin marketplace add SHARAJ379/ship-it
-claude plugin install ship-it@ship-it
+claude plugin marketplace add SHARAJ379/Launch-Kit
+claude plugin install launch-kit@launch-kit
 ```
 
 ### 2. Copy into `.claude/skills`
@@ -49,17 +49,17 @@ claude plugin install ship-it@ship-it
 For one project (macOS, Linux, Git Bash):
 
 ```
-git clone https://github.com/SHARAJ379/ship-it.git
+git clone https://github.com/SHARAJ379/Launch-Kit.git
 mkdir -p your-app/.claude/skills
-cp -r ship-it/skills/* your-app/.claude/skills/
+cp -r Launch-Kit/skills/* your-app/.claude/skills/
 ```
 
 Windows PowerShell:
 
 ```
-git clone https://github.com/SHARAJ379/ship-it.git
+git clone https://github.com/SHARAJ379/Launch-Kit.git
 New-Item -ItemType Directory -Force your-app\.claude\skills
-Copy-Item -Recurse ship-it\skills\* your-app\.claude\skills\
+Copy-Item -Recurse Launch-Kit\skills\* your-app\.claude\skills\
 ```
 
 For all your projects, copy into `~/.claude/skills/` instead. If you already have a skill with the same name there, the copy replaces its files, so check first.
@@ -69,7 +69,7 @@ For all your projects, copy into `~/.claude/skills/` instead. If you already hav
 Paste this into Claude Code:
 
 ```
-Install the skills from https://github.com/SHARAJ379/ship-it into this project's
+Install the skills from https://github.com/SHARAJ379/Launch-Kit into this project's
 .claude/skills folder. Show me what you will copy first, and do not overwrite
 any skill I already have.
 ```

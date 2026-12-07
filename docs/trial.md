@@ -1,4 +1,4 @@
-# Trial run
+# Launch Kit trial run
 
 Date: 2026-12-07. Claude Code 2.1.334 with Claude Sonnet 5.5. Launch Doctor 0.4.8.
 
@@ -7,7 +7,7 @@ Date: 2026-12-07. Claude Code 2.1.334 with Claude Sonnet 5.5. Launch Doctor 0.4.
 Each skill ran headlessly on its own copy of a sample app:
 
 ```
-claude -p "/ship-it:<skill> ..." --plugin-dir <this repo> --permission-mode acceptEdits
+claude -p "/launch-kit:<skill> ..." --plugin-dir <this repo> --permission-mode acceptEdits
 ```
 
 with a short list of allowed tools. The prompts said that no questions could be answered. This was one run per skill (two for `privacy-policy`), so it shows the skills can work, not that they always do.
