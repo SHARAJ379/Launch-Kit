@@ -1,6 +1,6 @@
 # Launch Kit trial run
 
-Date: 2026-12-07. Claude Code 2.1.334 with Claude Sonnet 5.5. Launch Doctor 0.4.8.
+Date: 2026-12-07. Claude Code 2.1.334 with Claude Sonnet 5.5. Launch Doctor 0.4.8, and 0.4.9 for the last `launch-check` runs and the scan of this repo.
 
 ## How it was run
 
@@ -59,9 +59,9 @@ No key appeared in any final reply. But a key written into source code can still
 
 ## Not tested again after the last edit
 
-- `error-tracking` (contact address rule).
-- The other skills' runs came before the last `launch-check` and `rotate-keys` safety lines.
-- `rotate-keys` ran before the masking line was added.
+- `error-tracking`: the contact address rule was added after its only run. It was not run again.
+
+`rotate-keys` was run again on its final version: the key was moved out of the code and never showed in a reply, a tool input or a tool result. The masking and replace-by-command rules are only in `launch-check` and `rotate-keys`.
 
 ## Facts not fully verified
 
