@@ -1,0 +1,10 @@
+{
+  "name": "ship-it",
+  "version": "1.0.0",
+  "description": "11 free Claude Code skills that get your AI-built app launched safely.",
+  "author": { "name": "SHARAJ379", "url": "https://github.com/SHARAJ379" },
+  "homepage": "https://github.com/SHARAJ379/ship-it",
+  "repository": "https://github.com/SHARAJ379/ship-it",
+  "license": "MIT",
+  "keywords": ["launch", "security", "privacy", "deployment", "skills"]
+}

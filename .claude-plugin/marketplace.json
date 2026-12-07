@@ -1,0 +1,12 @@
+{
+  "name": "ship-it",
+  "description": "Skills for launching an app safely.",
+  "owner": { "name": "SHARAJ379" },
+  "plugins": [
+    {
+      "name": "ship-it",
+      "source": "./",
+      "description": "11 free Claude Code skills that get your AI-built app launched safely."
+    }
+  ]
+}
