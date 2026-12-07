@@ -14,6 +14,10 @@ Use this when a key may have been seen by someone else. Treat it as leaked if it
 - Never ask the user to paste a key. If they paste one anyway, do not repeat it. Tell them to rotate that key too.
 - Never print, store or write a key value. Do not open `.env` files. Do not run commands that echo environment variables.
 - The user creates, copies and pastes new keys themselves.
+- A file with a key in it: searching or opening it can show the key. Search it for file names only (`grep -l`), or mask long values in the output, for example by piping through `sed -E 's/[A-Za-z0-9_-]{20,}/[hidden]/g'`.
+- Taking a key out of the code: never use the Edit or Write tool on that line, and never run `git diff` or `git show` on that file. Both put the key on screen. Replace it with a command that matches the code around the key and prints nothing, for example:
+  `python -c "import re,pathlib; p=pathlib.Path('lib/stripe.js'); p.write_text(re.sub(r'new Stripe\([^)]*\)', 'new Stripe(process.env.STRIPE_SECRET_KEY)', p.read_text(encoding='utf-8')), encoding='utf-8')"`
+  Adapt the file and pattern. Do not leave a backup copy. If you cannot do it this way, ask the user to make the change.
 - Do not rewrite git history, force push, delete a key or redeploy without a clear yes.
 
 ## Steps

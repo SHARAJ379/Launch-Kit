@@ -9,7 +9,7 @@ You built an app with AI tools and it works on your laptop. These skills help wi
 | Skill | What it does | Example command |
 |---|---|---|
 | `launch-check` | Finds launch problems and fixes them one at a time, with a re-check after each | `/launch-kit:launch-check` |
-| `rotate-keys` | Steps to replace a leaked key, with official dashboard links | `/launch-kit:rotate-keys Stripe` |
+| `rotate-keys` | Steps to replace a leaked key, with each provider's dashboard and guide | `/launch-kit:rotate-keys Stripe` |
 | `privacy-policy` | Drafts a privacy policy from the services your code uses | `/launch-kit:privacy-policy` |
 | `terms-and-refunds` | Drafts terms of service and a refund policy | `/launch-kit:terms-and-refunds` |
 | `error-tracking` | Adds Sentry or PostHog and a friendly error screen | `/launch-kit:error-tracking` |
@@ -82,6 +82,8 @@ Read skills before you install them, from this repo or any other. They are instr
 - They never run destructive commands, push, deploy, publish or send anything without your explicit yes.
 - Legal text is always labelled as a draft. It is not legal advice. Have it checked.
 - They never call your app "secure". A check only covers what it checks.
+
+If a key is already written into your code, Claude can come across it while reading your files. Rotate any key that was in your code.
 
 These are instructions to an AI model, not a technical lock. Keep Claude Code's permission prompts on and read what it asks to run.
 

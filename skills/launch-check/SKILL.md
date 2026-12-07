@@ -14,8 +14,13 @@ Use this before a first launch or a big release. It finds common mistakes: keys 
 - Never say the app is "secure" or "safe". A scan only checks what it checks. Say what was checked and what was not.
 - Never print, copy or ask for a secret value. Refer to a key by file, line and variable name.
 - Do not open `.env` files to show their content.
+- A file with a key in it: searching or opening it can show the key. Search it for file names only (`grep -l`), or mask long values in the output, for example by piping through `sed -E 's/[A-Za-z0-9_-]{20,}/[hidden]/g'`.
+- Taking a key out of the code: never use the Edit or Write tool on that line, and never run `git diff` or `git show` on that file. Both put the key on screen. Replace it with a command that matches the code around the key and prints nothing, for example:
+  `python -c "import re,pathlib; p=pathlib.Path('lib/stripe.js'); p.write_text(re.sub(r'new Stripe\([^)]*\)', 'new Stripe(process.env.STRIPE_SECRET_KEY)', p.read_text(encoding='utf-8')), encoding='utf-8')"`
+  Adapt the file and pattern. Do not leave a backup copy. If you cannot do it this way, ask the user to make the change.
+- Never make up contact details, a company name or a domain. Write `[FILL IN: ...]` and tell the user.
 - Do not hide a finding. Do not edit `.launchdoctorignore`, the baseline file, or add ignore comments, unless the user asks after you explain the risk.
-- Do not deploy, push, publish, delete data or run a database migration without a clear yes.
+- Do not install packages, deploy, push, publish, delete data or run a database migration without a clear yes.
 
 ## Steps
 
@@ -33,7 +38,7 @@ Use this before a first launch or a big release. It finds common mistakes: keys 
    - MCP: get the instructions with `fix_prompt`. Command line: `npx -y launch-doctor prompt <number>`.
    - If the fix needs a person (rotate a key, change a dashboard setting, write legal text), stop and give the exact steps. For a leaked key, use the `rotate-keys` skill. Removing a key from the code does not make it safe again.
 7. Re-check after each fix, before the next one. MCP: `verify_fix` with the finding id. Command line: run the scan again and confirm the finding is gone. Numbers can change between scans, so compare by title and file. If the finding is still there, say so.
-8. Run the project's own tests or build after the code changes, if it has them.
+8. Run the project's own tests or build after the code changes, if it has them. If packages must be installed first, ask. Without a yes, say that nothing was built or run.
 9. Finish with a summary: fixed, still open, needs the user, and not checked. MCP: `coverage` lists what was not checked, and `grade_path` shows what holds the grade down.
 10. Suggest the next step: after deploying, `npx -y launch-doctor scan https://your-site` checks the live site. This sends requests to the site, so run it only on a site the user owns, after a yes.
 
