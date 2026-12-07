@@ -11,6 +11,7 @@ Use this for an Expo or React Native app that is close to submission.
 
 ## Safety
 
+- If you see a key written in the code, never repeat it. Give the file and line, and point to the `rotate-keys` skill.
 - Only describe features in the app today. Check them in the code.
 - No competitor names, trademarks you do not own, fake rankings ("number 1", "best"), prices in titles, or invented reviews.
 - Do not submit, upload or publish to a store, and do not run `eas submit`, without a clear yes.

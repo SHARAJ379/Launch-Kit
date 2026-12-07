@@ -11,6 +11,7 @@ Use this before launch, so the first problems reach you.
 
 ## Safety
 
+- If you see a key written in the code, never repeat it. Give the file and line, and point to the `rotate-keys` skill.
 - Collect as little as possible: the message, and an email only if the person wants a reply.
 - Do not attach passwords, tokens, cookies or full page data to a report.
 - A public form can be spammed. Add a length limit and a rate limit, and validate on the server.

@@ -11,6 +11,7 @@ Use this when the app is live or has a date, and people can try it.
 
 ## Safety
 
+- If you see a key written in the code, never repeat it. Give the file and line, and point to the `rotate-keys` skill.
 - Draft only. Never post, schedule or send anything. The user posts.
 - Only claims that are true. No invented user numbers, reviews or time saved.
 - No hype words: revolutionary, game-changing, seamless, effortless, powerful, supercharge, unlock, ultimate, best-in-class. No emoji.
@@ -30,7 +31,7 @@ Limits change. Sources: https://help.producthunt.com and https://docs.x.com/fund
 
 ## Steps
 
-1. Read the README and code so the posts match what exists.
+1. Read the README and code so the posts match what exists. Where the README claims more than the code does, follow the code and tell the user.
 2. Ask for what you cannot know: the link, price, why they built it, what feedback they want, and any real numbers. Use `[FILL IN: ...]` until answered.
 3. Check the link is the live one. If the app is not live, say the posts are for later.
 4. Product Hunt: name, tagline, description, and a first comment from the maker: who they are, the problem, what works now, what is missing, one question.

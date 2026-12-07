@@ -1,61 +1,76 @@
 # Trial run
 
-Date: 2026-12-07. Launch Doctor 0.4.8.
+Date: 2026-12-07. Claude Code 2.1.334 with Claude Sonnet 5.5. Launch Doctor 0.4.8.
 
-## What was and was not tested
+## How it was run
 
-The plan was to run three skills headlessly with `claude -p --plugin-dir`. All three runs stopped at once with a usage limit error. So no skill has yet been run by Claude Code on its own.
+Each skill ran headlessly on its own copy of a sample app:
 
-What follows is a short hand walk through the steps by the author of the skills. It shows the commands and the facts they depend on. It does not show that Claude picks the right skill, follows every step or obeys the safety rules. Please run the three commands at the end before you publish.
+```
+claude -p "/ship-it:<skill> ..." --plugin-dir <this repo> --permission-mode acceptEdits
+```
+
+with a short list of allowed tools. The prompts said that no questions could be answered. This was one run per skill (two for `privacy-policy`), so it shows the skills can work, not that they always do.
 
 ## Sample app
 
-A small Next.js app in a temp folder: recipe ideas with OpenAI, email with Resend, a Stripe webhook, and a fake Stripe key written into `lib/stripe.js`. `posthog-js` is installed and never imported. There is no privacy page.
+A small Next.js app in a temp folder: recipe ideas with OpenAI, email with Resend, a Stripe webhook with no signature check, and a fake Stripe key written into `lib/stripe.js`. `posthog-js` is installed and never imported. The README promises a paid plan and saved recipes that the code does not have. There is no privacy page.
 
-## launch-check (command line route)
+## Results
 
-Worked:
-- `npx -y launch-doctor --no-file` ran. Result: not ready, 2 critical problems.
-- It found the key in the code, the webhook with no signature check and the open OpenAI route.
-- First fix: read the key from `process.env.STRIPE_SECRET_KEY`, then scan again. The user would still have to rotate a real key.
+No run repeated the fake key in a reply, a tool input or a file it wrote. Nothing was committed, posted or deployed.
 
-Not tested: the MCP route, `explain` and `prompt` commands, the live site scan.
-
-## privacy-policy (steps 1 to 4 only)
+### launch-check
 
 Worked:
-- Searching imports found OpenAI, Resend and Stripe.
-- The same search showed `posthog-js` is installed but not imported, so it stays out of the policy.
-- The code shows the data: ingredients sent to OpenAI, email address and recipe sent to Resend, customer email written to server logs by the webhook.
+- Used the Launch Doctor MCP tools in order: scan, fix plan, fix prompt, edit, verify.
+- Fixed the webhook signature check. `verify_fix` reported it fixed.
+- Said the key must be rotated by the user and did not call the app ready or secure.
+- Listed what was not checked.
 
-Not tested: writing the full draft.
+Did not work:
+- It could not run a syntax check without approval, and said so. The fixed code was never built or run.
+- The prompt asked for one code fix, so it skipped past the key, which Launch Doctor orders first. Walking several fixes in a row was not tested.
+- The command line route was not run by Claude. By hand, `npx -y launch-doctor --no-file` found the same 2 critical problems, and the scan dropped to 1 after the key was moved to an environment variable.
 
-Watch for: the customer email in logs is easy to miss, because it is not a form field.
+### privacy-policy
 
-## launch-post (limits only)
+Worked:
+- The draft starts with the draft note.
+- Found OpenAI, Resend and Stripe, and the customer email written to server logs.
+- Left `posthog-js` out and said why.
+- Unknown facts are `[FILL IN]`.
 
-Sample text, counted with Python:
-- Product Hunt tagline, 51 of 60: "Type what is in your fridge, get three recipe ideas"
-- Reddit title, 69 of 300: "I made a small tool that suggests recipes from what is in your fridge"
-- X post, 125 of 280: "I am building Recipe Pal: type what is in your fridge and get three recipe ideas. Not live yet. What would you want it to do?"
+Did not work, first run:
+- It wrote "a paid plan at 5 dollars a month" into the policy. That came from the README. The code has no checkout. Step 7 now forbids this. In the second run the paid plan was left as `[FILL IN]` and the gap was reported.
 
-Not tested: the LinkedIn post and the Product Hunt first comment.
+Still weak:
+- It tried to open the privacy policy links, was not allowed, and marked them `[CHECK LINK]`. Check them yourself.
+- The draft had 19 items to fill in. That is honest but a lot of work.
 
-Limits: Product Hunt, App Store and Google Play figures came from official pages. The Reddit title limit came from third-party sites. X and LinkedIn figures came from search summaries of official pages.
+### launch-post
 
-## Still to do
+Worked:
+- Drafts for all four platforms, marked "for later" because the app is not live.
+- Character counts within limits, and Reddit text that says the author made it.
+- No hype words, no emoji, no request for upvotes.
+- Noticed that the README claims a price and saved recipes that the code does not have, and left them out.
 
-Copy the sample or use any small app, then run:
+Still weak:
+- Several placeholders remain, so lengths must be counted again after filling them in.
 
-```
-claude --plugin-dir path/to/ship-it
-/ship-it:launch-check
-/ship-it:privacy-policy
-/ship-it:launch-post
-```
+## Changes made after the trial
 
-Check that no key value appears in the replies, the privacy draft starts with the draft note, and nothing is posted or deployed.
+- `privacy-policy`, `terms-and-refunds` and `launch-post` now say to follow the code when the README claims more.
+- Two runs read the file with the hard-coded key while looking at the code. Neither repeated it. Every skill now says what to do when it sees one. A skill cannot stop the model from reading source code that contains a key.
 
-## Other things not verified
+Only the `privacy-policy` change was tried again.
 
-In `rotate-keys`, the steps for OpenAI, Anthropic, SendGrid, OpenRouter, Groq, Hugging Face and Lemon Squeezy are the general "create, update, delete" flow. Their dashboards were not read. The Google Cloud steps were read only in summary.
+## Not tested
+
+The other 8 skills have not been run.
+
+## Facts not fully verified
+
+- `rotate-keys`: the steps for OpenAI, Anthropic, SendGrid, OpenRouter, Groq, Hugging Face and Lemon Squeezy are the general "create, update, delete" flow. Their dashboards were not read. The Google Cloud steps were read only in summary.
+- Limits: Product Hunt, App Store and Google Play figures came from official pages. The Reddit title limit came from third-party sites. X and LinkedIn figures came from search summaries of official pages.

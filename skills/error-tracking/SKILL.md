@@ -11,6 +11,7 @@ Use this before real users arrive. Without it, you only hear about errors when s
 
 ## Safety
 
+- If you see a key written in the code, never repeat it. Give the file and line, and point to the `rotate-keys` skill.
 - The user adds the Sentry DSN or PostHog project key to `.env` and the host settings. Do not ask them to paste it into the chat. Never use a Sentry auth token or PostHog personal API key in app code.
 - Ask before installing packages or running a setup wizard.
 - Do not send form values, passwords, tokens, card data or message text to the error service. Turn off or limit session replay and personal data unless the user wants it and the privacy policy says so.

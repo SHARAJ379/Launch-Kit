@@ -11,6 +11,7 @@ Use this on the day of launch or the day before. It turns the code into a short 
 
 ## Safety
 
+- If you see a key written in the code, never repeat it. Give the file and line, and point to the `rotate-keys` skill.
 - Never ask for or show a key value. Check that variable names are set, not what they hold.
 - Do not deploy, change DNS, run migrations, switch payment mode or send email without a clear yes for that one action. Prefer that the user does these.
 - Do not mark an item done unless you checked it or the user told you it is done. Write which of the two.

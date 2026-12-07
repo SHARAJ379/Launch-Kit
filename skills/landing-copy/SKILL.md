@@ -11,6 +11,7 @@ Use this when the app works and needs a page that explains it. Every claim must 
 
 ## Safety
 
+- If you see a key written in the code, never repeat it. Give the file and line, and point to the `rotate-keys` skill.
 - Only describe features that exist. Check each one in the code. Planned features are not listed, or are marked "planned" if the user wants them.
 - Never invent users, numbers, reviews, awards, logos or testimonials.
 - Never write "secure", "bank-grade" or "compliant" about the app.

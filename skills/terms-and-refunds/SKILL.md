@@ -11,6 +11,7 @@ Use this before taking money or letting people create accounts. The result is a 
 
 ## Safety
 
+- If you see a key written in the code, never repeat it. Give the file and line, and point to the `rotate-keys` skill.
 - Both documents start with this note, and you tell the user the same:
   "Draft, not legal advice. Have it checked by a qualified person before you publish it."
 - Never invent a refund window, company name, country, or law. Ask, or write `[FILL IN: ...]`.
@@ -20,7 +21,7 @@ Use this before taking money or letting people create accounts. The result is a 
 ## Steps
 
 1. Read the code to learn how the app works: pricing page, checkout calls, one-time or subscription, free trial, cancel button, user uploads, AI output, team accounts.
-2. Say what you found, with file names.
+2. Say what you found, with file names. If the README names a price or feature that the code does not have, say so, and do not write it into the documents as fact.
 3. Ask: who is the seller and in which country; contact email; refund window; what happens on cancel (access until the period ends, or stops now); minimum age; whether you sell through an app store or a merchant of record such as Paddle or Lemon Squeezy. For app store purchases, the store handles refunds, so the policy must say that.
 4. Write the terms: the draft note; who we are; what the service does; accounts; acceptable use; payments, renewal and price changes; cancelling; user content and who owns it; AI output may be wrong (only if the app uses AI); changes to the service; ending accounts; no warranty and limit of liability, marked `[CHECK WITH A LAWYER]`; governing law `[FILL IN]`; contact.
 5. Write the refund policy: the draft note; what can be refunded; how long; how to ask; how long it takes; how to cancel; rights under local law still apply.
