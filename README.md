@@ -5,10 +5,13 @@
 **11 free Claude Code skills that get your AI-built app launched safely.**
 
 [![License: MIT](https://img.shields.io/github/license/SHARAJ379/Launch-Kit)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/SHARAJ379/Launch-Kit)](https://github.com/SHARAJ379/Launch-Kit/releases)
 [![Skills](https://img.shields.io/badge/skills-11-blue)](#skills)
 [![Stars](https://img.shields.io/github/stars/SHARAJ379/Launch-Kit?style=flat)](https://github.com/SHARAJ379/Launch-Kit/stargazers)
 
 </div>
+
+Works with [Launch Doctor](https://github.com/SHARAJ379/Launch-Doctor), a free pre-launch scanner for leaked keys, open databases and more.
 
 ## What it is
 
