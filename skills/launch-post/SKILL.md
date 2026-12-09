@@ -23,11 +23,11 @@ Use this when the app is live or has a date, and people can try it.
 | Platform | Limits | Rules |
 |---|---|---|
 | Product Hunt | name 40, tagline 60, description 500, first comment 5,000 | Ask for feedback, never for upvotes. |
-| Reddit | title 300 | Each subreddit has its own self-promotion rules. Read them first. Say you made it. |
-| X | 280 per post on a standard account; every link counts as 23 | One link. |
-| LinkedIn | 3,000 per post | Put the point in the first two lines; the rest is folded away. |
+| Reddit | title 300 (unverified, from third-party summaries) | Each subreddit has its own self-promotion rules. Read them first. Say you made it. |
+| X | 280 per post on a standard account; every link counts as 23 (unverified, from third-party summaries) | One link. |
+| LinkedIn | 3,000 per post (unverified, from third-party summaries) | Put the point in the first two lines; the rest is folded away. |
 
-Limits change. Sources: https://help.producthunt.com and https://docs.x.com/fundamentals/counting-characters
+Limits change. Only the Product Hunt figures were checked against an official page (https://help.producthunt.com). The Reddit, X and LinkedIn figures are unverified: they come from third-party summaries. Tell the user to confirm them on the platform before posting.
 
 ## Steps
 

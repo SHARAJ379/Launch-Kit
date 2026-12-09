@@ -26,7 +26,7 @@ Use this before real users arrive. Without it, you only hear about errors when s
 5. Show the plan (packages and files), then wait for a yes.
 6. Install the package and add the setup. Read the key from an environment variable with the right prefix for the stack (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, or none on a server). The app must still start if the variable is empty.
 7. Add the friendly error screen: Next.js `app/error.tsx` and `app/global-error.tsx`; React an error boundary; Expo or React Native an error boundary around the root; Express or another server an error handler that returns a plain message and no stack trace.
-8. The screen says what happened in plain words, offers "Try again", and gives a way to contact the user. It shows no technical details. Never make up a contact address. Use one the user gave or one the app already shows to users, else write `[FILL IN: contact]` and tell the user.
+8. The screen says what happened in plain words ("Something went wrong. Please try again."), offers "Try again", and gives a way to contact the user. It shows no technical details. It must never claim the team was told. Add a line such as "We have been notified" only when the DSN or project key is actually set, and show it only when the tracker is on, for example by checking the variable. With no key set, leave that line out. Never make up a contact address. Use one the user gave or one the app already shows to users, else write `[FILL IN: contact]` and tell the user.
 9. Add the variable name to `.env.example` with an empty value. Tell the user to set it on the host.
 10. Test with a temporary button or route that throws an error. Run it locally, ask the user to confirm the event shows in the dashboard, then remove the test code.
 11. Run the build. Tell the user to add the service to the privacy policy and to turn on email alerts for new errors.
@@ -44,6 +44,7 @@ OK to go?
 
 The error screen users will see:
   Something went wrong.
-  We have been told about it. Try again, or write to help@yourapp.com.
+  Please try again, or write to help@yourapp.com.
+  (Only when the DSN is set: We have been notified.)
   [Try again]
 ```
