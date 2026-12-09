@@ -76,8 +76,9 @@ What went right:
 
 What went wrong or was not proven:
 
+- The error page said "We have been told about it" even when the DSN was empty and nothing was reported. Fixed afterwards in the skill (step 8 and the example): the page now says "Something went wrong. Please try again." and the "We have been notified" line is added only when a DSN is set. The fix has not been run again.
+
 - No event was checked in Sentry, because there was no DSN. The skill said so.
-- The error page says "We have been told about it" even when the DSN is empty and nothing is reported. The wording is untrue until the DSN is set. Not changed in the skill yet.
 - The sample's `build` script was already broken and the skill did not run a build. It said so and asked before touching it. Step 11 (run the build) was not met.
 - It used the app's existing `/boom` route as the test, so there was no test code to remove. The remove-test-code step was not exercised.
 - Its own test script printed a Windows libuv "Assertion failed" message from `process.exit()`. The skill's reply explained this was not the app.

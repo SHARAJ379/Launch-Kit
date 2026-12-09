@@ -4,18 +4,6 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
-### Added
-
-- SECURITY.md, CODE_OF_CONDUCT.md, issue templates and a pull request template.
-- A plain placeholder plugin icon at `.claude-plugin/icon.png`.
-
-### Changed
-
-- Rewrote the README with a badge row, skill table and short example.
-- Plugin version set to 0.1.0 to match this changelog.
-- Marked the Reddit, X and LinkedIn limits in `launch-post` as unverified, from third-party summaries.
-- Recorded a re-run of `error-tracking` in `docs/trial.md`.
-
 ## [0.1.0]
 
 ### Added
@@ -32,9 +20,16 @@ All notable changes to this project are recorded here. The format follows [Keep 
   - `launch-post`: Product Hunt, Reddit, X and LinkedIn posts.
   - `feedback-loop`: a feedback link and one place for reports.
   - `first-week`: a prioritised fix list from reports and errors.
-- Plugin manifest and marketplace file for installing with `/plugin`.
+- Plugin manifest and marketplace file for installing with `/plugin`, and a plain placeholder icon at `.claude-plugin/icon.png`.
 - `tests/check_skills.py`: checks skill format and key-shaped strings.
-- Trial notes in `docs/trial.md`.
+- Trial notes in `docs/trial.md`, including a re-run of `error-tracking`.
+- README with badges, install steps, an example and a skill table.
+- SECURITY.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, issue templates and a pull request template.
+
+### Changed
+
+- `error-tracking`: the error screen never claims the team was notified. That line appears only when a DSN or project key is set.
+- `launch-post`: the Reddit, X and LinkedIn limits are marked unverified, from third-party summaries.
 
 [Unreleased]: https://github.com/SHARAJ379/Launch-Kit/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/SHARAJ379/Launch-Kit/releases/tag/v0.1.0
