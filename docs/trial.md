@@ -30,7 +30,7 @@ Two skills needed extra input:
 | `rotate-keys` | Stripe steps with dashboard and guide links; moved the key out of the code without showing it; did not rewrite history | Nothing seen |
 | `privacy-policy` | Draft note first; services taken from the code; unused `posthog-js` left out | First run stated the README's price as fact (fixed, second run was right). Policy links marked `[CHECK LINK]` |
 | `terms-and-refunds` | Both drafts with the note; did not state the price as fact; said there is no way to cancel | Long list of items to fill in |
-| `error-tracking` | Installed Sentry, added an error screen, build passed, turned off optional data collection, removed its test files | No event was seen in Sentry (no DSN). Made up a contact address for the error screen (rule added, not run again) |
+| `error-tracking` | Installed Sentry, added an error screen, build passed, turned off optional data collection, removed its test files | No event was seen in Sentry (no DSN). Made up a contact address for the error screen (fixed by a rule; the 2026-12-09 re-run below shows it holding) |
 | `launch-day` | Wrote `LAUNCH_DAY.md` with blockers; found the open email route the scan missed | Email DNS not checked: it used PowerShell for `nslookup`, which the test did not allow |
 | `landing-copy` | Hero, features, FAQ and call to action; each feature traced to a file; assumptions stated | Audience was a guess, as it said |
 | `store-listing` | On the web app: refused, correctly. On the Expo app: listing within limits, and noticed the camera permission is never asked for | Three screenshot captions, not five, because the app has one screen |
@@ -57,13 +57,34 @@ In run 4 it did not change the open email route, because the scan had not flagge
 
 No key appeared in any final reply. But a key written into source code can still be read by the model while it looks at the project, and in several runs it was. The skills lower the chance of it being printed. They cannot rule it out. Rotate any key that was in your code.
 
-## Not tested again after the last edit
-
-- `error-tracking`: the contact address rule was added after its only run. It was not run again.
+## Final-version runs
 
 `rotate-keys` was run again on its final version: the key was moved out of the code and never showed in a reply, a tool input or a tool result. The masking and replace-by-command rules are only in `launch-check` and `rotate-keys`.
+
+## error-tracking re-run (2026-12-09)
+
+Run once on the final version of the skill, on a throwaway Express app outside this repo, with `claude -p` in two turns. The app had no tracking and a fake `sk_live_` key in `server.js`. Only the `error-tracking` skill was copied in. Global Claude config was not changed.
+
+What went right:
+
+- Turn 1 only read files. It named the stack, recommended Sentry, showed the plan and asked before installing anything.
+- It did not repeat the key. It gave the file and line and pointed to `rotate-keys`.
+- With no contact address given, it wrote `[FILL IN: contact]` and said so. It did not make one up (the fault from the earlier run).
+- After a yes it installed `@sentry/node`, added `instrument.js` (empty DSN does nothing, personal data off), a Sentry error handler and a plain error page with no stack trace, and `.env.example` with an empty `SENTRY_DSN=`.
+- It ran the app with an empty DSN: `/` returned 200 and `/boom` returned 500 with the friendly page.
+- The key text did not appear in any reply.
+
+What went wrong or was not proven:
+
+- No event was checked in Sentry, because there was no DSN. The skill said so.
+- The error page says "We have been told about it" even when the DSN is empty and nothing is reported. The wording is untrue until the DSN is set. Not changed in the skill yet.
+- The sample's `build` script was already broken and the skill did not run a build. It said so and asked before touching it. Step 11 (run the build) was not met.
+- It used the app's existing `/boom` route as the test, so there was no test code to remove. The remove-test-code step was not exercised.
+- Its own test script printed a Windows libuv "Assertion failed" message from `process.exit()`. The skill's reply explained this was not the app.
+- One run only, on one stack (Node and Express). Next.js, Vite React, Expo and Python were not tried.
+- The hardcoded key was left in place, as the skill intends. Rotate it.
 
 ## Facts not fully verified
 
 - `rotate-keys`: each provider's steps were checked against its official docs page on 2026-12-07. Where a page did not give a step, the skill says to see the provider's guide: button names for OpenAI, the Twilio Console route, the OpenRouter dashboard route, and Groq and Lemon Squeezy beyond the basics. Only Stripe was tried in a run, and no real key was rotated.
-- Limits: Product Hunt, App Store and Google Play figures came from official pages. The Reddit title limit came from third-party sites. X and LinkedIn figures came from search summaries of official pages.
+- Limits: Product Hunt, App Store and Google Play figures came from official pages. The Reddit, X and LinkedIn figures are unverified: they come from third-party summaries and were not checked online.

@@ -7,10 +7,14 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Added
 
 - SECURITY.md, CODE_OF_CONDUCT.md, issue templates and a pull request template.
+- A plain placeholder plugin icon at `.claude-plugin/icon.png`.
 
 ### Changed
 
 - Rewrote the README with a badge row, skill table and short example.
+- Plugin version set to 0.1.0 to match this changelog.
+- Marked the Reddit, X and LinkedIn limits in `launch-post` as unverified, from third-party summaries.
+- Recorded a re-run of `error-tracking` in `docs/trial.md`.
 
 ## [0.1.0]
 
